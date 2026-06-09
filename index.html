@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager Mini CRUD</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Mini CRUD Task Dashboard</h1>
+        <p class="subtitle">Frontend-only: HTML, CSS, JavaScript (localStorage)</p>
+      </div>
+      <div class="header-actions">
+        <button id="clearAllBtn" class="btn btn-danger" type="button" title="Deletes all tasks">
+          Clear All
+        </button>
+      </div>
+    </header>
+
+    <section class="panel controls">
+      <div class="control-row">
+        <label class="field">
+          <span>Search</span>
+          <input id="searchInput" type="text" placeholder="Search tasks..." autocomplete="off" />
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select id="statusFilter">
+            <option value="all">All</option>
+            <option value="todo">To Do</option>
+            <option value="doing">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+      </div>
+
+      <form id="taskForm" class="control-row form">
+        <input id="taskId" type="hidden" />
+
+        <label class="field">
+          <span>Title</span>
+          <input id="titleInput" type="text" required maxlength="80" placeholder="e.g., Finish report" />
+        </label>
+
+        <label class="field">
+          <span>Description</span>
+          <input id="descInput" type="text" required maxlength="160" placeholder="Short details" />
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select id="statusInput" required>
+            <option value="todo">To Do</option>
+            <option value="doing">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+
+        <div class="form-actions">
+          <button id="submitBtn" class="btn btn-primary" type="submit">Add Task</button>
+          <button id="cancelEditBtn" class="btn" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Tasks</h2>
+        <div class="stats" aria-live="polite">
+          <span id="countsText">0 tasks</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="task-table" role="table" aria-label="Tasks">
+          <thead>
+            <tr>
+              <th style="width: 10rem;">Status</th>
+              <th>Title</th>
+              <th style="width: 18rem;">Description</th>
+              <th style="width: 10rem;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="taskTbody">
+            <!-- rows injected here -->
+          </tbody>
+        </table>
+
+        <div id="emptyState" class="empty" hidden>
+          No tasks found. Add a task above.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Tip: tasks are saved in your browser (localStorage).</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
