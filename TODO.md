@@ -3,3 +3,4 @@
 - [ ] Implement handler to mark task as finished (set status to "done"), persist to localStorage, and re-render
 - [ ] Add minimal styling for the new button variant
 - [ ] Sanity check: editing, deleting, filtering/search still work
+
